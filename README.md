@@ -1,1 +1,1 @@
-# django blog
+# bibliotheque django
