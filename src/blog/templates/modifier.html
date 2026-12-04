@@ -1,0 +1,34 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Ajouter un livre</title>
+</head>
+<body>
+#ce fichier permet de Modifier un livre deja ajouter dans la base des donnees
+
+   <h1>Modifier un livre</h1>
+
+
+    
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+
+
+    <a href="{% url 'livre' %}">Retour à la liste</a> <br>
+
+    
+
+
+
+
+    
+</body>
+</html>

@@ -1,0 +1,32 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&display=swap">
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <main class="carte auth">
+        <span class="logo">Ma Bibliothèque</span>
+        <h1 class="titre">Connexion</h1>
+
+        <form class="formulaire" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="bouton bouton-plein" type="submit">Se connecter</button>
+        </form>
+
+        
+        <p class="lien-bas">Pas de compte ? <a href="{% url 'signup' %}">S'inscrire</a></p>
+    </main>
+
+</body>
+</html>
+
+                 

@@ -1,0 +1,21 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{{ livre.titre }}</title>
+</head>
+<body>
+   <h1>votre livre en detaille</h1>
+
+
+    <h1>Titre :{{ livre.titre }}</h1>
+    <p>Auteur : {{ livre.auteur }}</p>
+    <p>resume : {{ livre.resume }}</p>
+
+    <a href="{% url 'livre' %}">Retour à la liste</a><br>
+    <a href="{% url 'livre_modifier' livre.pk %}">Modifier ce livre</a><br> #livre.pk: c'est lidentifiant unique du livre dans la BDm
+    <a href="{% url 'livre_supprimer' livre.pk %}">Supprimer ce livre</a>
+</body>
+</html>

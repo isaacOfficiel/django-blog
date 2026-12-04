@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&display=swap">
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <main class="carte auth">
+        <span class="logo">Ma Bibliothèque</span>
+        <h1 class="titre">Créer un compte</h1>
+
+        <form class="formulaire" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="bouton bouton-plein" type="submit">S'inscrire</button>
+        </form>
+
+        <p class="lien-bas">Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+    </main>
+
+</body>
+</html>

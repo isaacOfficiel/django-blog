@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les livres</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&display=swap">
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- Cette page contient tous les livres de ma bibliothèque -->
+
+<main class="page">
+    <h1 class="titre">Tous les livres</h1>
+    <p class="intro">Nous vous proposons une variété de livres à votre goût.</p>
+
+    <div class="grille">
+        {% for un_livre in livre %}
+
+            <article class="carte">
+                <!-- lien qui mene a la page de detaille de chaque livre -->
+                <a href="{% url 'livre_detail' un_livre.pk %}">
+
+                    {% if un_livre.image %}
+                        <img class="carte-img" src="{{ un_livre.image.url }}" alt="Couverture de {{ un_livre.titre }}">
+                    {% else %}
+                        <div class="carte-img sans-img">Pas de couverture</div>
+                    {% endif %}
+                </a>
+
+
+                <a class="carte-titre" href="{% url 'livre_detail' un_livre.pk %}">{{ un_livre.titre }}</a>
+
+                <p class="carte-info">Auteur : {{ un_livre.auteur }}</p>
+
+                <p class="carte-info">Publié le : {{ un_livre.date_publication }}</p>
+
+                {% if un_livre.disponible %}
+                    <span class="badge dispo">Disponible</span>
+                {% else %}
+                    <span class="badge indispo">Indisponible</span>
+                {% endif %}
+            </article>
+
+            
+        {% empty %}
+            <p>Aucun livre pour le moment.</p>
+        {% endfor %}
+    </div>
+
+    <div class="actions">
+        <a class="bouton bouton-plein" href="{% url 'livre_ajouter' %}">Ajouter un livre</a>
+    </div>
+</main>
+
+</body>
+</html>

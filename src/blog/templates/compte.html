@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon compte</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&display=swap">
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <main class="carte auth">
+        <span class="logo">Ma Bibliothèque</span>
+        <h1 class="titre">Mon compte</h1>
+
+        <dl class="infos">
+            <dt>Nom d'utilisateur</dt>
+            <dd>{{ user.username }}</dd>
+            <dt>E-mail</dt>
+            <dd>{{ user.email }}</dd>
+        </dl>
+
+
+        <h2 class="sous-titre">Mes actions</h2>
+
+        <div class="pile">
+            <a class="bouton bouton-plein" href="{% url 'livre' %}">Voir les livres</a>
+            <a class="bouton bouton-vide" href="{% url 'livre_ajouter' %}">Ajouter un livre</a>
+            <a class="bouton bouton-vide" href="{% url 'accueil' %}">Retour à l'accueil</a>
+
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="bouton bouton-vide" type="submit">Se déconnecter</button>
+            </form>
+        </div>
+        
+    </main>
+
+</body>
+</html>

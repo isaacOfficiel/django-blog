@@ -1,0 +1,9 @@
+asgiref==3.11.1
+Django==6.0.5
+django-environ==0.14.0
+django-livereload-server==0.5.1
+pillow==13.0.0
+psycopg2==2.9.13
+sqlparse==0.5.5
+tornado==6.6.1
+tzdata==2026.2

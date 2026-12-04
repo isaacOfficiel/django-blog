@@ -1,0 +1,22 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Supprimer un livre</title>
+</head>
+<body>
+    <h1>Supprimer ce livre ?</h1>
+    <p>Voulez-vous vraiment supprimer « {{ object.titre }} » ?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Oui, supprimer</button>
+    </form>
+
+    <a href="{% url 'livre' %}">Annuler</a> #le lien ramene a la page livre si l'utilisateur  decide de changer d'avis 
+
+
+</body>
+</html>
